@@ -1,0 +1,13 @@
+{
+  // Static site served by Cloudflare Workers static assets. No Worker script:
+  // requests are served straight from the edge asset path.
+  "name": "approval-line",
+  "compatibility_date": "2026-08-03",
+  "assets": {
+    "directory": "./index",
+    // Serves /titles from index/titles.html and redirects /titles/ -> /titles,
+    // which matches the canonical URLs written into every page.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

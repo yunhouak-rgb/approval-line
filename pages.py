@@ -61,6 +61,15 @@ home_body = f"""
       <p>The structure that lets your email move up an approval line instead of stalling.</p></a></div>
     <div class="cell"><a href="/business-cards"><h3>Business cards →</h3>
       <p>The 명함 exchange is an information transfer, not a formality. What it's transferring.</p></a></div>
+    <div class="cell"><a href="/salary"><h3>How salary is built →</h3>
+      <p>The 연봉 figure is inclusive, four deductions come out of it, and rank is the most
+      under-negotiated line in a Korean offer.</p></a></div>
+    <div class="cell"><a href="/working-hours"><h3>The 52-hour week →</h3>
+      <p>What the cap covers, the overtime premiums, and the three mechanisms that explain the
+      gap between the law and the day.</p></a></div>
+    <div class="cell"><a href="/korea-vs-japan"><h3>Korea vs Japan →</h3>
+      <p>Approval first versus consensus first. Almost every other difference follows from
+      that one.</p></a></div>
     <div class="cell"><a href="/about"><h3>Who writes this →</h3>
       <p>An HR manager at a foreign-invested company in Korea since 2010, not a visitor.</p></a></div>
   </div>

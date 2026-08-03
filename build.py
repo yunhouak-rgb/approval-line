@@ -163,7 +163,45 @@ def stamp_row(labels, signed=1):
         cells += f'<div class="{cls}"><div class="lbl">{l}</div>{box}</div>'
     return f'<div class="stamp-row">{cells}</div>'
 
+AUTHOR = {
+  "@type": "Person",
+  "name": "Yunho",
+  "jobTitle": "HR/HRD manager",
+  "description": "HR and HRD practitioner at a foreign-invested chemical materials "
+                 "company in Korea since 2010; runs an HR consultancy.",
+  "knowsAbout": ["Korean labor law", "Korean corporate culture", "recruitment",
+                 "performance evaluation", "employee onboarding"],
+}
+
+def build_jsonld(title, desc, path):
+    import json
+    graph = [
+      {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/",
+       "name": SITE, "inLanguage": "en",
+       "publisher": {"@id": BASE + "/#author"}},
+      dict(AUTHOR, **{"@id": BASE + "/#author", "url": BASE + "/about"}),
+    ]
+    if path != "/":
+        graph.append({
+          "@type": "Article", "@id": BASE + path + "#article",
+          "headline": title, "description": desc,
+          "mainEntityOfPage": BASE + path, "inLanguage": "en",
+          "author": {"@id": BASE + "/#author"},
+          "publisher": {"@id": BASE + "/#author"},
+          "isPartOf": {"@id": BASE + "/#website"},
+        })
+        graph.append({
+          "@type": "BreadcrumbList", "@id": BASE + path + "#crumbs",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": title, "item": BASE + path},
+          ]})
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False) + '</script>')
+
 def shell(title, desc, path, body, jsonld=""):
+    jsonld = jsonld or build_jsonld(title, desc, path)
     nav_d = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
@@ -176,6 +214,13 @@ def shell(title, desc, path, body, jsonld=""):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{BASE}{path}">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="author" content="Yunho">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 {FONTS}
 <style>{CSS}</style>
 {jsonld}
