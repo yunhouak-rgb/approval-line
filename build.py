@@ -149,7 +149,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 
 NAV = [("/", "Home"), ("/titles", "Titles"), ("/what-its-like", "Reality check"),
        ("/interview-questions", "Interviews"), ("/korean-company-usa", "US offices"),
-       ("/relative-grading", "Evaluation")]
+       ("/relative-grading", "Evaluation"), ("/severance-pay", "Severance")]
 
 def stamp_row(labels, signed=1):
     cells = ""

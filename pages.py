@@ -43,6 +43,24 @@ home_body = f"""
     <div class="cell"><a href="/hoesik"><h3>회식, explained →</h3>
       <p>What a company dinner is structurally for, how the practice has changed, and how to
       decline without cost.</p></a></div>
+    <div class="cell"><a href="/severance-pay"><h3>Severance calculator →</h3>
+      <p>퇴직금 is statutory, owed on resignation, and owed to foreign nationals. Work out
+      roughly what you are due.</p></a></div>
+    <div class="cell"><a href="/annual-leave"><h3>Annual leave →</h3>
+      <p>11 days in year one, 15 after, and why sick days usually come out of the same pot.</p></a></div>
+    <div class="cell"><a href="/parental-leave"><h3>Family leave →</h3>
+      <p>Maternity, the 20-day spouse entitlement, and parental leave up to 18 months —
+      all of it applies to foreign employees too.</p></a></div>
+    <div class="cell"><a href="/quitting"><h3>Resigning →</h3>
+      <p>Notice, the handover that defines your exit, and the two documents to ask for
+      before you go.</p></a></div>
+    <div class="cell"><a href="/nunchi"><h3>눈치, explained →</h3>
+      <p>Treated as a professional competence, not a personality trait. What it is and
+      what it isn't.</p></a></div>
+    <div class="cell"><a href="/email-etiquette"><h3>Business email →</h3>
+      <p>The structure that lets your email move up an approval line instead of stalling.</p></a></div>
+    <div class="cell"><a href="/business-cards"><h3>Business cards →</h3>
+      <p>The 명함 exchange is an information transfer, not a formality. What it's transferring.</p></a></div>
     <div class="cell"><a href="/about"><h3>Who writes this →</h3>
       <p>An HR manager at a foreign-invested company in Korea since 2010, not a visitor.</p></a></div>
   </div>
