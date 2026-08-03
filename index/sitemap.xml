@@ -1,29 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<<<<<<< HEAD
-  <url><loc>https://approvalline.pages.dev/</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/404</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/about</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/annual-leave</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/business-cards</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/email-etiquette</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/first-week</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/hoesik</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/interview-questions</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/korea-vs-japan</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/korean-company-usa</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/nunchi</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/parental-leave</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/quitting</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/reading-an-offer</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/relative-grading</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/salary</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/severance-pay</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/titles</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/weekend-message</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/what-its-like</loc><lastmod>2026-08-03</lastmod></url>
-  <url><loc>https://approvalline.pages.dev/working-hours</loc><lastmod>2026-08-03</lastmod></url>
-=======
   <url><loc>https://approval-line.yunhouak.workers.dev/</loc><lastmod>2026-08-03</lastmod></url>
   <url><loc>https://approval-line.yunhouak.workers.dev/about</loc><lastmod>2026-08-03</lastmod></url>
   <url><loc>https://approval-line.yunhouak.workers.dev/annual-leave</loc><lastmod>2026-08-03</lastmod></url>
@@ -45,5 +21,4 @@
   <url><loc>https://approval-line.yunhouak.workers.dev/weekend-message</loc><lastmod>2026-08-03</lastmod></url>
   <url><loc>https://approval-line.yunhouak.workers.dev/what-its-like</loc><lastmod>2026-08-03</lastmod></url>
   <url><loc>https://approval-line.yunhouak.workers.dev/working-hours</loc><lastmod>2026-08-03</lastmod></url>
->>>>>>> 8a821d1 (Point canonical, og:url, sitemap and robots at the live workers.dev hostname)
 </urlset>
