@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean job title decoder — 사원 to 회장, and what each can approve</title>
+<meta name="description" content="Search any Korean company title (대리, 과장, 차장, 부장, 상무) and see the rank, the closest English equivalent, and what that person can actually approve.">
+<link rel="canonical" href="https://approvalline.pages.dev/titles">
+<meta property="og:title" content="Korean job title decoder — 사원 to 회장, and what each can approve">
+<meta property="og:description" content="Search any Korean company title (대리, 과장, 차장, 부장, 상무) and see the rank, the closest English equivalent, and what that person can actually approve.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://approvalline.pages.dev/titles">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9EAE6; --paper-2:#F3F4F1; --ink:#1B2430; --ink-soft:#3A4655;
+  --muted:#6E7580; --rule:#C9CBC4; --seal:#D2352A; --seal-ink:#A82A21;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Noto Serif KR",serif;
+  font-size:19px;line-height:1.68;font-optical-sizing:auto}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque","Archivo",system-ui,sans-serif;
+  font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.wide{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* ---- masthead ---- */
+header.top{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:40;
+  background:var(--paper);backdrop-filter:saturate(1.2)}
+.top-in{display:flex;align-items:center;justify-content:space-between;
+  height:62px;max-width:1040px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;letter-spacing:-.01em}
+.brand span{color:var(--seal)}
+nav.desk{display:flex;gap:26px}
+nav.desk a{text-decoration:none;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace;
+  font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 0;
+  border-bottom:1px solid transparent}
+nav.desk a:hover,nav.desk a:focus-visible{border-bottom-color:var(--seal)}
+#menuBtn{display:none;background:none;border:1px solid var(--rule);border-radius:2px;
+  width:38px;height:32px;cursor:pointer;align-items:center;justify-content:center}
+#menuBtn span{display:block;width:16px;height:1.5px;background:var(--ink);position:relative}
+#menuBtn span::before,#menuBtn span::after{content:"";position:absolute;left:0;width:16px;
+  height:1.5px;background:var(--ink)}
+#menuBtn span::before{top:-5px}#menuBtn span::after{top:5px}
+#mobileMenu{display:none;border-top:1px solid var(--rule);background:var(--paper-2)}
+#mobileMenu.open{display:block}
+#mobileMenu a{display:block;padding:14px 24px;text-decoration:none;color:var(--ink);
+  border-bottom:1px solid var(--rule);font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){nav.desk{display:none}#menuBtn{display:flex}}
+
+/* ---- signature: the approval strip ---- */
+.stamp-row{display:flex;border:1px solid var(--ink);width:max-content;max-width:100%;
+  background:var(--paper-2)}
+.stamp{border-right:1px solid var(--ink);min-width:74px;text-align:center}
+.stamp:last-child{border-right:none}
+.stamp .lbl{font-family:"IBM Plex Mono",monospace;font-size:.55rem;letter-spacing:.1em;
+  padding:3px 6px;border-bottom:1px solid var(--ink);text-transform:uppercase;color:var(--ink-soft)}
+.stamp .box{height:46px;display:flex;align-items:center;justify-content:center}
+.stamp .seal{width:30px;height:30px;border:1.5px solid var(--seal);border-radius:50%;
+  color:var(--seal);font-family:"Bricolage Grotesque",sans-serif;font-size:.62rem;
+  display:flex;align-items:center;justify-content:center;transform:rotate(-9deg);opacity:.9}
+.stamp.pending .box::after{content:"";width:30px;height:30px;border:1.5px dashed var(--rule);
+  border-radius:50%}
+
+/* ---- hero ---- */
+.hero{padding:78px 0 54px;border-bottom:1px solid var(--rule)}
+.hero .eyebrow{color:var(--seal);margin-bottom:22px}
+.hero h1{font-size:clamp(2.4rem,6.2vw,4.05rem);max-width:15ch}
+.hero p.lede{font-size:1.16rem;color:var(--ink-soft);max-width:56ch;margin:26px 0 34px}
+.hero .strip{margin-top:8px}
+
+/* ---- generic sections ---- */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px}
+section .kicker{color:var(--seal);margin-bottom:18px}
+.grid{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:28px}
+@media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}}
+.cell{background:var(--paper);padding:26px}
+.cell h3{font-size:1.12rem;margin-bottom:8px}
+.cell p{margin:0;color:var(--ink-soft);font-size:.96rem}
+.cell a{text-decoration:none}
+.cell a:hover h3{color:var(--seal)}
+
+/* ---- article ---- */
+article{padding:56px 0 24px}
+article h1{font-size:clamp(2rem,5vw,3rem);max-width:20ch}
+article .meta{color:var(--muted);margin:22px 0 30px;display:flex;gap:14px;flex-wrap:wrap}
+article h2{font-size:1.45rem;margin:44px 0 12px}
+article h3{font-size:1.1rem;margin:30px 0 8px}
+article p{margin:0 0 20px}
+article ul,article ol{margin:0 0 20px;padding-left:22px}
+article li{margin-bottom:9px}
+article strong{font-weight:600}
+blockquote{margin:30px 0;padding:18px 24px;border-left:2px solid var(--seal);
+  background:var(--paper-2);font-size:1.02rem;color:var(--ink-soft)}
+.note{border:1px dashed var(--seal);padding:16px 20px;margin:28px 0;background:var(--paper-2)}
+.note .mono{color:var(--seal);display:block;margin-bottom:6px}
+.note p{margin:0;font-size:.95rem;color:var(--ink-soft)}
+table{width:100%;border-collapse:collapse;margin:26px 0;font-size:.94rem}
+th,td{border:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--paper-2);font-family:"IBM Plex Mono",monospace;font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+
+/* ---- cta ---- */
+.cta{background:var(--ink);color:var(--paper);padding:44px 0;border:none}
+.cta h2{color:var(--paper)}
+.cta p{color:#B9C0C9;max-width:52ch}
+.btn{display:inline-block;margin-top:18px;background:var(--seal);color:#fff;
+  text-decoration:none;padding:13px 26px;font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-radius:2px}
+.btn:hover{background:var(--seal-ink)}
+
+/* ---- tool ---- */
+.tool{border:1px solid var(--ink);background:var(--paper-2);margin:34px 0}
+.tool .bar{border-bottom:1px solid var(--ink);padding:10px 18px;display:flex;
+  justify-content:space-between;align-items:center}
+.tool .body{padding:22px 18px}
+.tool input{width:100%;padding:13px 14px;border:1px solid var(--ink);background:var(--paper);
+  font-family:"IBM Plex Mono",monospace;font-size:.9rem;border-radius:2px}
+.tool input:focus{outline:2px solid var(--seal);outline-offset:1px}
+.res{margin-top:18px;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.res .row{background:var(--paper);padding:14px 16px;display:grid;gap:4px}
+.res .row .kr{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+.res .row .en{color:var(--ink-soft);font-size:.94rem}
+.res .row .hint{color:var(--muted);font-size:.85rem}
+.empty{color:var(--muted);font-size:.94rem;margin:14px 0 0}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:.86rem}
+footer a{color:var(--ink-soft)}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+</head><body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><b>The Approval<span>&nbsp;Line</span></b></a>
+    <nav class="desk"><a href="/">Home</a><a href="/titles">Titles</a><a href="/what-its-like">Reality check</a><a href="/interview-questions">Interviews</a><a href="/korean-company-usa">US offices</a><a href="/relative-grading">Evaluation</a></nav>
+    <button id="menuBtn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div id="mobileMenu"><a href="/">Home</a><a href="/titles">Titles</a><a href="/what-its-like">Reality check</a><a href="/interview-questions">Interviews</a><a href="/korean-company-usa">US offices</a><a href="/relative-grading">Evaluation</a></div>
+</header>
+
+<article><div class="wrap">
+<h1>Korean job title decoder</h1>
+<div class="meta"><span class="mono">Tool</span><span class="mono">Updated 2026</span></div>
+<p>A Korean business card tells you more than a name. The rank on it decides who may approve
+what, who speaks first in a meeting, and which form of address is correct. Type any part of a
+title — Korean, romanization, or the English word you were told it meant — to filter the list.</p>
+
+<div class="tool">
+  <div class="bar"><span class="mono">Search titles</span><span class="mono" id="count"></span></div>
+  <div class="body">
+    <input id="q" type="text" placeholder="대리 / daeri / manager" aria-label="Search Korean job titles">
+    <div class="res" id="res"><div class="row" data-kr="사원" data-ro="sawon" data-en="staff / associate"><div class="kr">사원 <span class="mono" style="color:var(--muted)">sawon</span></div><div class="en">Staff / Associate</div><div class="hint">Entry level. Executes tasks; approves nothing.</div></div><div class="row" data-kr="주임" data-ro="juim" data-en="senior associate"><div class="kr">주임 <span class="mono" style="color:var(--muted)">juim</span></div><div class="en">Senior Associate</div><div class="hint">Not used at every company. A step above 사원 in seniority, not authority.</div></div><div class="row" data-kr="대리" data-ro="daeri" data-en="assistant manager"><div class="kr">대리 <span class="mono" style="color:var(--muted)">daeri</span></div><div class="en">Assistant Manager</div><div class="hint">Owns tasks end to end. Drafts documents that others sign.</div></div><div class="row" data-kr="과장" data-ro="gwajang" data-en="manager"><div class="kr">과장 <span class="mono" style="color:var(--muted)">gwajang</span></div><div class="en">Manager</div><div class="hint">First real approval box. Reviews the work of 사원 and 대리.</div></div><div class="row" data-kr="차장" data-ro="chajang" data-en="deputy general manager"><div class="kr">차장 <span class="mono" style="color:var(--muted)">chajang</span></div><div class="en">Deputy General Manager</div><div class="hint">Between 과장 and 부장. Often the person who actually runs the team's work.</div></div><div class="row" data-kr="부장" data-ro="bujang" data-en="general manager / head"><div class="kr">부장 <span class="mono" style="color:var(--muted)">bujang</span></div><div class="en">General Manager / Head</div><div class="hint">Owns the team and its budget. Signs before the document leaves the department.</div></div><div class="row" data-kr="팀장" data-ro="timjang" data-en="team leader"><div class="kr">팀장 <span class="mono" style="color:var(--muted)">timjang</span></div><div class="en">Team Leader</div><div class="hint">A role, not a rank. A 과장 or 부장 can hold it; the role decides authority.</div></div><div class="row" data-kr="이사" data-ro="isa" data-en="director / executive"><div class="kr">이사 <span class="mono" style="color:var(--muted)">isa</span></div><div class="en">Director / Executive</div><div class="hint">Registered or non-registered executive. Contract terms change at this level.</div></div><div class="row" data-kr="상무" data-ro="sangmu" data-en="senior executive director"><div class="kr">상무 <span class="mono" style="color:var(--muted)">sangmu</span></div><div class="en">Senior Executive Director</div><div class="hint">Above 이사. Typically owns several teams or a function.</div></div><div class="row" data-kr="전무" data-ro="jeonmu" data-en="executive vice president"><div class="kr">전무 <span class="mono" style="color:var(--muted)">jeonmu</span></div><div class="en">Executive Vice President</div><div class="hint">Senior executive tier, reports close to the top.</div></div><div class="row" data-kr="부사장" data-ro="busajang" data-en="vice president (of the company)"><div class="kr">부사장 <span class="mono" style="color:var(--muted)">busajang</span></div><div class="en">Vice President (of the company)</div><div class="hint">Deputy to the CEO. Note: not the same as a Western 'VP'.</div></div><div class="row" data-kr="사장" data-ro="sajang" data-en="president / ceo"><div class="kr">사장 <span class="mono" style="color:var(--muted)">sajang</span></div><div class="en">President / CEO</div><div class="hint">Runs the company. In a group, may report to a 회장.</div></div><div class="row" data-kr="회장" data-ro="hoejang" data-en="chairman"><div class="kr">회장 <span class="mono" style="color:var(--muted)">hoejang</span></div><div class="en">Chairman</div><div class="hint">Group level. Often the controlling shareholder's seat.</div></div></div>
+    <p class="empty" id="empty" hidden>No title matches that. Try the Korean spelling.</p>
+  </div>
+</div>
+
+<h2>Rank is not the same as role</h2>
+<p>Two words on a card do different jobs. <strong>직급</strong> (jikgeup) is your rank — how
+senior you are, roughly how long you have been there, what you are paid. <strong>직책</strong>
+(jikchaek) is your role — what you are responsible for. 팀장 is a role. 과장 is a rank. The same
+person often holds both, and when a company says it is "abolishing titles," it usually means it
+has flattened ranks while keeping roles.</p>
+<p>This matters practically: authority follows the role, but deference follows the rank. A 대리
+who leads a project can direct the work of a 과장 who is not on it, and will still speak to that
+person as a senior.</p>
+
+<h2>Why the approval box is the real org chart</h2>
+<p>Look at the top of any internal Korean document and you will find a row of small boxes, one
+per approver, in ascending order. That row is the org chart that actually governs your work. It
+tells you how many people must agree before anything happens, and it explains the single most
+common frustration foreign employees report: the decision was not refused, it is simply still
+two boxes away.</p>
+<div style="margin:24px 0"><div class="stamp-row"><div class="stamp"><div class="lbl">담당</div><div class="box"><div class="seal">OK</div></div></div><div class="stamp"><div class="lbl">대리</div><div class="box"><div class="seal">OK</div></div></div><div class="stamp"><div class="lbl">과장</div><div class="box"><div class="seal">OK</div></div></div><div class="stamp pending"><div class="lbl">부장</div><div class="box"></div></div><div class="stamp pending"><div class="lbl">임원</div><div class="box"></div></div></div></div>
+<p>If you want one habit that will save you months: before starting anything, ask who is on the
+approval line for it. Not "who is my boss" — who signs.</p>
+
+<h2>How to find the line before you need it</h2>
+<p>Approval routes are rarely published, but they are discoverable. Three reliable ways:</p>
+<ul>
+<li><strong>Read an old document.</strong> Ask a colleague for a completed version of the same
+form. The boxes at the top are the route, already filled in.</li>
+<li><strong>Ask the assistant, not the manager.</strong> The person who administers the system
+knows the route exactly and has no reason to hedge.</li>
+<li><strong>Watch where things stall.</strong> The box that holds documents is the real decision
+point, regardless of what the org chart says.</li>
+</ul>
+<p>One caution: the route changes with the amount. Most companies set thresholds — below a figure
+a 부장 signs, above it an executive must. Ask what the thresholds are, because the same request
+submitted at a slightly different size takes a different path and a different number of weeks.</p>
+</div></article>
+
+<section class="cta"><div class="wide">
+  <h2>Next: what the ranks feel like day to day</h2>
+  <p>The decoder tells you what a title means. The next piece covers what changes about your
+  working day depending on where you sit on that line.</p>
+  <a class="btn" href="/what-its-like">Read the reality check</a>
+</div></section>
+
+<script>
+var q=document.getElementById('q'),res=document.getElementById('res'),
+    empty=document.getElementById('empty'),cnt=document.getElementById('count'),
+    rowsEl=[].slice.call(res.querySelectorAll('.row'));
+function run(){var v=q.value.trim().toLowerCase(),n=0;
+  rowsEl.forEach(function(r){
+    var hit=!v||r.dataset.kr.indexOf(v)>-1||r.dataset.ro.indexOf(v)>-1||r.dataset.en.indexOf(v)>-1;
+    r.style.display=hit?'':'none'; if(hit)n++;});
+  empty.hidden=n>0; cnt.textContent=n+' of '+rowsEl.length;}
+q.addEventListener('input',run); run();
+</script>
+
+<footer><div class="wrap">
+  <p>The Approval Line — written by a working HR manager at a foreign-invested manufacturer in Korea.
+  Nothing here is legal advice.</p>
+  <p><a href="/">Home</a> · <a href="/titles">Title decoder</a> · <a href="/about">About</a></p>
+</div></footer>
+<script>
+function toggleMenu(){var m=document.getElementById('mobileMenu'),b=document.getElementById('menuBtn');
+ var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(e){io.observe(e);});
+</script>
+</body></html>
