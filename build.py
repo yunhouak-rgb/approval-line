@@ -7,7 +7,7 @@ import os, html
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index")
 SITE = "The Approval Line"
-BASE = "https://approvalline.pages.dev"
+BASE = "https://approval-line.yunhouak.workers.dev"
 GA = "G-XXXXXXXXXX"  # replace with the new GA4 property
 
 CSS = """

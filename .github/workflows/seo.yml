@@ -9,21 +9,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Regenerate _redirects and sitemap.xml
+      - name: Regenerate sitemap.xml
         run: |
           python3 - << 'PY'
           import os, datetime
           d = "index"
-          pages = sorted(f[:-5] for f in os.listdir(d) if f.endswith(".html") and f != "index.html")
-          with open(os.path.join(d,"_redirects"),"w") as f:
-              for p in pages:
-                  f.write(f"/{p:<20} /{p}.html  200\n")
+          base = "https://approval-line.yunhouak.workers.dev"
+          skip = {"index.html", "404.html"}
+          pages = sorted(f[:-5] for f in os.listdir(d)
+                         if f.endswith(".html") and f not in skip)
           today = datetime.date.today().isoformat()
-          base = "https://approvalline.pages.dev"
-          with open(os.path.join(d,"sitemap.xml"),"w") as f:
+          with open(os.path.join(d, "sitemap.xml"), "w") as f:
               f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
               f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-              for u in ["/"]+[f"/{p}" for p in pages]:
+              for u in ["/"] + [f"/{p}" for p in pages]:
                   f.write(f'  <url><loc>{base}{u}</loc><lastmod>{today}</lastmod></url>\n')
               f.write('</urlset>\n')
           PY
@@ -31,6 +30,6 @@ jobs:
         run: |
           git config user.name  "seo-bot"
           git config user.email "seo-bot@users.noreply.github.com"
-          git add index/_redirects index/sitemap.xml
-          git diff --staged --quiet || git commit -m "chore: update _redirects and sitemap"
+          git add index/sitemap.xml
+          git diff --staged --quiet || git commit -m "chore: update sitemap"
           git push
