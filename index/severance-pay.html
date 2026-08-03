@@ -168,9 +168,14 @@ you resign, and including if you are a foreign national.</p>
     <input id="w" type="text" inputmode="numeric" placeholder="e.g. 15000000" aria-label="Total pay in last three months">
     <label class="mono" for="d" style="display:block;margin-top:16px">Days worked in those 3 months</label>
     <input id="d" type="text" inputmode="numeric" placeholder="e.g. 92" aria-label="Calendar days in the period">
+    <label class="mono" for="b" style="display:block;margin-top:16px">Regular bonus received over the last 12 months (KRW, optional)</label>
+    <input id="b" type="text" inputmode="numeric" placeholder="e.g. 6000000" aria-label="Annual regular bonus">
+    <label class="mono" for="l" style="display:block;margin-top:16px">Annual leave allowance for the last 12 months (KRW, optional)</label>
+    <input id="l" type="text" inputmode="numeric" placeholder="e.g. 1200000" aria-label="Annual leave allowance">
     <label class="mono" for="y" style="display:block;margin-top:16px">Total days of service</label>
     <input id="y" type="text" inputmode="numeric" placeholder="e.g. 1095" aria-label="Total days employed">
     <div class="res" id="out" style="margin-top:20px">
+      <div class="row"><div class="en">Wage total used (3 months + prorated bonus)</div><div class="kr" id="r0">—</div></div>
       <div class="row"><div class="en">Average daily wage (평균임금)</div><div class="kr" id="r1">—</div></div>
       <div class="row"><div class="en">Estimated severance</div><div class="kr" id="r2">—</div></div>
       <div class="row"><div class="hint" id="r3">Enter the three figures above. This is an estimate,
@@ -186,6 +191,16 @@ you resign, and including if you are a foreign national.</p>
 left, divided by the number of calendar days in that period — calendar days, not working days.
 "Total pay" means what was actually paid, which is why bonuses and allowances landing in that
 window raise the figure.</p>
+
+<h2>What counts as "total pay"</h2>
+<p>This is where most self-calculations go wrong. The three-month wage total is not just your
+base salary. Regular bonuses and annual leave allowance are added in at 3/12 of their annual
+amount — because they were earned across the year, not only in those three months. On a salary
+with a ₩6,000,000 annual bonus, including it correctly adds roughly ₩1,500,000 to the wage total
+and a meaningful amount to the final figure.</p>
+<p>Conversely, periods of maternity leave, parental leave, or work-related injury are excluded
+from the three-month averaging window, along with the pay received during them — otherwise a
+period of reduced pay would drag your severance down.</p>
 
 <h2>The rule people miss</h2>
 <p>If the average wage comes out lower than your ordinary wage (통상임금) — your regular fixed
@@ -222,22 +237,25 @@ a different entitlement with different rules and different timing.</p>
 </div></article>
 
 <script>
-var w=document.getElementById('w'),d=document.getElementById('d'),y=document.getElementById('y');
-function num(el){return parseFloat((el.value||'').replace(/[^0-9.]/g,''))||0;}
-function won(n){return '\u20A9'+Math.round(n).toLocaleString('en-US');}
-function calc(){
-  var W=num(w),D=num(d),Y=num(y);
-  if(!W||!D){document.getElementById('r1').textContent='—';
-    document.getElementById('r2').textContent='—';return;}
-  var avg=W/D; document.getElementById('r1').textContent=won(avg);
-  if(!Y){document.getElementById('r2').textContent='—';return;}
-  document.getElementById('r2').textContent=won(avg*30*(Y/365));
-  document.getElementById('r3').textContent = Y<365
+var ids=['w','d','b','l','y'],E={};
+ids.forEach(function(i){{E[i]=document.getElementById(i);}});
+function num(el){{return parseFloat((el.value||'').replace(/[^0-9.]/g,''))||0;}}
+function won(n){{return '₩'+Math.round(n).toLocaleString('en-US');}}
+function calc(){{
+  var W=num(E.w),D=num(E.d),B=num(E.b),L=num(E.l),Y=num(E.y);
+  var r0=document.getElementById('r0'),r1=document.getElementById('r1'),
+      r2=document.getElementById('r2'),r3=document.getElementById('r3');
+  if(!W||!D){{r0.textContent=r1.textContent=r2.textContent='—';return;}}
+  var total=W+B*3/12+L*3/12, avg=total/D;
+  r0.textContent=won(total); r1.textContent=won(avg);
+  if(!Y){{r2.textContent='—';return;}}
+  r2.textContent=won(avg*30*(Y/365));
+  r3.textContent = Y<365
     ? 'Under one year of service — statutory severance generally does not apply.'
-    : 'Estimate only. Compare against your ordinary wage; the higher of the two is used.';
+    : 'Estimate only. If your daily ordinary wage (통상임금) is higher than the average daily wage above, the higher figure is used by law.';
   document.getElementById('st').textContent='calculated';
-}
-[w,d,y].forEach(function(e){e.addEventListener('input',calc);});
+}}
+ids.forEach(function(i){{E[i].addEventListener('input',calc);}});
 </script>
 
 <section class="cta"><div class="wide">
